@@ -1,118 +1,73 @@
 import Link from "next/link";
-import { ExternalLink, Mail, MapPin, Phone, ShieldAlert } from "lucide-react";
-import {
-  INDEPENDENT_DISCLAIMER,
-  OFFICIAL_CONTACT,
-  OFFICIAL_LINKS,
-} from "@/data/siteData";
+import { ExternalLink } from "lucide-react";
+import { OFFICIAL_CONTACT, OFFICIAL_LINKS } from "@/data/siteData";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#163B68] text-white border-t border-[#1E4E8C]">
-      {/* Prominent Independent Project Disclaimer Banner */}
-      <div
-        id="independent-disclaimer"
-        className="bg-[#112E52] border-b border-white/10"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-start md:items-center gap-4">
-          <div className="flex items-start gap-3">
-            <ShieldAlert
-              className="w-5 h-5 text-[#DCE8F5] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-            <p className="text-xs sm:text-sm text-[#DCE8F5] leading-relaxed">
-              {INDEPENDENT_DISCLAIMER}
-            </p>
-          </div>
-          <a
-            href={OFFICIAL_LINKS.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white border border-white/30 hover:bg-white hover:text-[#163B68] px-4 py-2 transition-colors"
-          >
-            <span>Official Website</span>
-            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-
-      {/* Main Footer Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <footer className="bg-[#23083A] text-white">
+      <div className="max-w-[1260px] mx-auto px-4 sm:px-8 pt-16 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-14 border-b border-white/15">
           {/* Brand & Verified Official Contact */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-                <svg
-                  viewBox="0 0 32 32"
-                  className="w-6 h-6 text-white"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M16 5V27M9 12.5H23"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="square"
-                  />
-                </svg>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3.5 text-white"
+              aria-label="Catholic Charities USA Independent Concept Home"
+            >
+              <svg
+                viewBox="0 0 40 58"
+                className="w-8 h-11 text-white shrink-0"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20 3V53M11 11H29"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M9 53V34C9 25 14 19 20 15C26 19 31 25 31 34V53H9Z"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <div className="font-editorial text-xl leading-[1.06] tracking-tight text-white">
+                <span className="block">Catholic</span>
+                <span className="block">Charities</span>
+                <span className="block">USA</span>
               </div>
-              <div>
-                <p className="font-editorial text-xl font-bold tracking-tight text-white">
-                  Catholic Charities USA
-                </p>
-                <p className="text-[11px] uppercase tracking-[0.14em] text-[#DCE8F5]">
-                  Independent Website Concept
-                </p>
-              </div>
-            </div>
+            </Link>
 
-            <p className="text-sm text-[#DCE8F5] leading-relaxed max-w-sm">
-              Inspired by a national network of compassionate service rooted in
-              human dignity, working together across local communities to reduce
-              poverty and cultivate hope for every neighbor.
-            </p>
-
-            <div className="space-y-2.5 text-sm text-[#DCE8F5] pt-2 border-t border-white/15">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/75">
-                Verified Official Organization Contact
-              </p>
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[#DCE8F5]" aria-hidden="true" />
-                <span>
-                  {OFFICIAL_CONTACT.addressLine1}
-                  <br />
-                  {OFFICIAL_CONTACT.addressLine2}
-                </span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 shrink-0 text-[#DCE8F5]" aria-hidden="true" />
+            <div className="space-y-1 text-sm text-white/75 leading-relaxed">
+              <p>{OFFICIAL_CONTACT.addressLine1}</p>
+              <p>{OFFICIAL_CONTACT.addressLine2}</p>
+              <p className="pt-2">
                 <a
                   href={OFFICIAL_CONTACT.phoneHref}
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="hover:text-white transition-colors"
                 >
                   {OFFICIAL_CONTACT.phone}
                 </a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 shrink-0 text-[#DCE8F5]" aria-hidden="true" />
+                <span className="mx-2 text-white/30">|</span>
                 <a
                   href={OFFICIAL_CONTACT.emailHref}
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="hover:text-white transition-colors"
                 >
                   {OFFICIAL_CONTACT.email}
                 </a>
-              </div>
+              </p>
             </div>
           </div>
 
-          {/* 4 Navigation Columns */}
+          {/* Minimal 4-Column Navigation */}
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
             <div>
-              <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-white mb-4">
+              <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
                 About
               </h3>
-              <ul className="space-y-3 text-sm text-[#DCE8F5]">
+              <ul className="space-y-2.5 text-sm text-white/85">
                 <li>
                   <Link href="/about" className="hover:text-white transition-colors">
                     Who We Are
@@ -137,10 +92,10 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-white mb-4">
+              <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
                 Programs
               </h3>
-              <ul className="space-y-3 text-sm text-[#DCE8F5]">
+              <ul className="space-y-2.5 text-sm text-white/85">
                 <li>
                   <Link
                     href="/programs/affordable-housing"
@@ -185,10 +140,10 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-white mb-4">
+              <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
                 Get Involved
               </h3>
-              <ul className="space-y-3 text-sm text-[#DCE8F5]">
+              <ul className="space-y-2.5 text-sm text-white/85">
                 <li>
                   <a
                     href={OFFICIAL_LINKS.donate}
@@ -197,7 +152,7 @@ export default function Footer() {
                     className="inline-flex items-center gap-1 hover:text-white transition-colors"
                   >
                     <span>Give</span>
-                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
                   </a>
                 </li>
                 <li>
@@ -225,10 +180,10 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-white mb-4">
+              <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">
                 Resources
               </h3>
-              <ul className="space-y-3 text-sm text-[#DCE8F5]">
+              <ul className="space-y-2.5 text-sm text-white/85">
                 <li>
                   <Link href="/news" className="hover:text-white transition-colors">
                     News
@@ -240,10 +195,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/privacy-policy"
-                    className="hover:text-white transition-colors"
-                  >
+                  <Link href="/privacy-policy" className="hover:text-white transition-colors">
                     Privacy
                   </Link>
                 </li>
@@ -260,30 +212,26 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Official Links & Social Row */}
-        <div className="mt-14 pt-8 border-t border-white/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-[#DCE8F5]">
-          <div className="space-y-1">
-            <p>
-              Independent Concept Project &bull; Not affiliated with or endorsed
-              by Catholic Charities USA.
-            </p>
-            <p className="text-white/70">
-              Official organization:{" "}
-              <a
-                href={OFFICIAL_LINKS.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-white"
-              >
-                www.catholiccharitiesusa.org
-              </a>
-            </p>
-          </div>
+        {/* Clean Bottom Bar: Independent Concept Notice + Official Channels */}
+        <div
+          id="independent-disclaimer"
+          className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-white/65"
+        >
+          <p className="max-w-2xl leading-relaxed">
+            Independent website concept — not officially affiliated with or
+            endorsed by Catholic Charities USA. No donations are collected here.
+            Official site:{" "}
+            <a
+              href={OFFICIAL_LINKS.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/90 underline hover:text-white"
+            >
+              catholiccharitiesusa.org
+            </a>
+          </p>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <span className="text-white/70 uppercase tracking-wider text-[11px]">
-              Official Channels:
-            </span>
+          <div className="flex flex-wrap items-center gap-5 text-white/75 shrink-0">
             <a
               href={OFFICIAL_LINKS.social.facebook}
               target="_blank"
