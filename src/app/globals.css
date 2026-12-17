@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-blue: #1E4E8C;
+  --color-brand-blue-dark: #163B68;
+  --color-brand-blue-light: #DCE8F5;
+  --color-brand-brown: #7A5B2E;
+  --color-brand-brown-dark: #5E4522;
+  --color-brand-green: #2E7D6B;
+  --color-surface-white: #FFFFFF;
+  --color-surface-light: #F8FAFC;
+  --color-ink-main: #1F2937;
+  --color-ink-secondary: #4B5563;
+  --color-line-border: #E5E7EB;
+
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", Times, serif;
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  color: #1F2937;
+  background-color: #FFFFFF;
+}
+
+body {
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  color: #1F2937;
+  background-color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-editorial {
+  font-family: var(--font-source-serif), Georgia, "Times New Roman", Times, serif;
+}
+
+/* Subtle editorial fade-in for viewport reveal */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid #1E4E8C;
+  outline-offset: 2px;
+}
